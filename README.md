@@ -24,7 +24,7 @@ The game keeps the story's hope and its hedging. Vigil says more than once that 
 
 **On its own**, with no studio: the pressed game (see "Pressing it out") is a plain folder. Serve it from any web server, or open `desktop/game.html` by double click. Published as this repository's pages branch it plays from a link, installs on a phone's home screen and keeps itself for play with no connection.
 
-Walk with W, A, S, D or the arrow keys, interact with F, step through the three views with V (or choose one with 1, 2 and 3). Tab or P opens the pause menu, whose Journal says what to do next in each step. Vigil also says where you are, and what the night asks there, the first time you step onto each map. A game waits for a first key or tap, and a gamepad and touch controls work too.
+Walk with W, A, S, D or the arrow keys, interact with F, turn a page of text with Enter or Space, step through the three views with V (or choose one with 1, 2 and 3). Tab or P opens the pause menu, whose Journal says what to do next in each step. Vigil also says where you are, and what the night asks there, the first time you step onto each map. A game waits for a first key or tap, and a gamepad and touch controls work too.
 
 ### The night, step by step
 
