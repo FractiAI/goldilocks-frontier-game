@@ -1,0 +1,13 @@
+Frontier Studio
+Copyright 2026 Daniel Ari Friedman
+
+Licensed under the Apache License, Version 2.0. This covers the studio, the engine, the tools,
+the documents, and the games, art, text and data under games/ and templates/.
+
+Goldilocks (games/goldilocks, and the repository https://github.com/FractiAI/goldilocks-frontier-game)
+
+A game made with Frontier Studio and kept in a repository of its own. Its story is told in its own
+words after "Is This the Goldilocks Path to a New World Operating System?", a Frontier Soft Story of
+FractiAI Research (https://fractisi.vercel.app/library/papers/golden-night-goldilocks-path/); none of
+that page's sentences are copied. Its maps, tile art, music, names and text are original. It is under
+the Apache License 2.0 (LICENSE), as the studio it is made with, and carries the studio's notice above.
