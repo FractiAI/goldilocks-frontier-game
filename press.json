@@ -4,10 +4,10 @@
   "game": {
     "id": "goldilocks",
     "name": "Goldilocks",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "studio": {
-    "commit": "1893f07549c86c5086e6e59509f6d789cd3ee638"
+    "commit": "42b722ac226d7b63849b733519e0ba03139545be"
   },
   "url": "https://fractiai.github.io/goldilocks-frontier-game/",
   "files": [
@@ -43,8 +43,8 @@
     },
     {
       "path": "credits.html",
-      "bytes": 3105,
-      "sha256": "722641beb00ec2fcd4a7f32d992e8d5d40d66e7eae7a83b463d461ec44baa0bb"
+      "bytes": 3142,
+      "sha256": "08e946a04aa8f9252c7a86675ff635271fc7a935b059d2b35df9fb9fb4846b99"
     },
     {
       "path": "credits.json",
@@ -78,8 +78,8 @@
     },
     {
       "path": "desktop/game.html",
-      "bytes": 1314919,
-      "sha256": "1a8f06d0ef79c8cf29dd1d1e51da4037132fb3da1dafe6bba4eeb8b1dc203706"
+      "bytes": 1347841,
+      "sha256": "9b5dfdfcec3c20690852a2a1642180340e77f81d9307f52696427f1ce8339c08"
     },
     {
       "path": "desktop/play.bat",
@@ -123,28 +123,28 @@
     },
     {
       "path": "maps/commons.json",
-      "bytes": 33538,
-      "sha256": "7b9007acea04dcd55a2cc4c9605467bda017223df3fe06bece18bfe5fa8903e5"
+      "bytes": 43811,
+      "sha256": "bd2af8dc9dbc54c81164e69eabf6381273944f0d3b2533d0cbb26f73e57f451f"
     },
     {
       "path": "maps/crossing.json",
-      "bytes": 14401,
-      "sha256": "4be67dea90bf05206193db15b38ade4042b447d5ba840dc084dfe150980cbd28"
+      "bytes": 16860,
+      "sha256": "7b8171407a46505698761729beab3b9c801e0c7c7b7f3e111b60d693411b89d1"
     },
     {
       "path": "maps/quarter.json",
-      "bytes": 12057,
-      "sha256": "f23ff05f760e63c2e6658651ab23af99d7b25754eaab4c47537cda8a08917092"
+      "bytes": 14295,
+      "sha256": "c08cd54ce882cfe6e1376be586ae4a45fef9e92c4264154fb4ccfddc38eee705"
     },
     {
       "path": "maps/works.json",
-      "bytes": 35660,
-      "sha256": "4c628ca3ea6790d218e3b9bed7532e198eb8e0240ea498de50d52a88c460f78f"
+      "bytes": 40780,
+      "sha256": "c4db1e378fb8badf56171f1655a549374f7f94ded8eab36f53821bccaf81a190"
     },
     {
       "path": "project.json",
-      "bytes": 19875,
-      "sha256": "c694ccc158faa28fb6f64d00e86c3f3b792918553aff0223fbfde274bb22314f"
+      "bytes": 25947,
+      "sha256": "dc8e4cc3e752199c9cd033d3311b2f59e871d22ed674765172a27a611391f64a"
     },
     {
       "path": "share.png",
@@ -933,13 +933,13 @@
     },
     {
       "path": "strings/es.json",
-      "bytes": 36297,
-      "sha256": "7212a3ddd54863a41377e9204d34f0d9ae847bf46fc5571826f7d281f086c2b5"
+      "bytes": 40279,
+      "sha256": "0eecfed9553852df0bb8c156af05851c33ccb5c909a375d81b7bdbefc7c4797e"
     },
     {
       "path": "sw.js",
       "bytes": 5647,
-      "sha256": "5633bde8f89f68a666ee424a46599e112f390346f390bf8da9a20b7e5438e7c1"
+      "sha256": "1a40afe06384280b06f746c5bd7d944468c6b5187db4d165759a7feb1684a91f"
     }
   ]
 }
