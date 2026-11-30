@@ -2,6 +2,16 @@
 
 Goldilocks is a walking game with no battles about one night: you go to sleep in a town of separate pieces and walk it through nine steps while a patient voice, Vigil, helps it become one coordinated town by morning. You pin a chart together, check a mirror, read a pattern from above, raise a stack of levers, share a market, hold a fair hearing, read four gauges and lead three households across a bridge, and each district takes its color back as you finish its step. It is a game in each of the three views, with no creature, no encounter and nobody to fight, and it is told in English and Spanish.
 
+## Play it
+
+**In a browser, now:** https://docxology.github.io/Frontier_Studio/games/goldilocks/ (the studio's public site, which carries this game beside the studio's own).
+
+This repository's `gh-pages` branch holds the same game pressed for https://fractiai.github.io/goldilocks-frontier-game/, which plays once GitHub Pages is turned on for the repository (Settings, Pages, "Deploy from a branch", branch `gh-pages`, folder `/ (root)`).
+
+| From above | In first person | In the chase view |
+|---|---|---|
+| ![The Pattern Yard from above: three bays of plan stones and an empty fourth place](docs/pattern-yard-above.png) | ![The Gauge Garden at eye level](docs/gauge-garden-first-person.png) | ![The west bank of the Crossing from behind the walker](docs/footbridge-chase.png) |
+
 ## The story it is told after
 
 The game is a retelling, in its own words, of the Frontier Soft Story [Is This the Goldilocks Path to a New World Operating System?](https://fractisi.vercel.app/library/papers/golden-night-goldilocks-path/) by FractiAI Research (credited in CREDITS.md and NOTICE). In that story you sleep in an old, fragmented world, a coordinated intelligence maps its infrastructure overnight, finds the patterns that can be reused and coordinates change down to the machinery, and by morning the same world runs as one abundant system. The "Goldilocks path" is the just-right order of doing it, in nine steps, compared with five other orders that do worse; its motto is *share the world once, exchange the differences, rebuild only what is needed*.
@@ -14,7 +24,7 @@ The game keeps the story's hope and its hedging. Vigil says more than once that 
 
 **On its own**, with no studio: the pressed game (see "Pressing it out") is a plain folder. Serve it from any web server, or open `desktop/game.html` by double click. Published as this repository's pages branch it plays from a link, installs on a phone's home screen and keeps itself for play with no connection.
 
-Walk with W, A, S, D or the arrow keys, interact with F, step through the three views with V (or choose one with 1, 2 and 3). Tab or P opens the pause menu, whose Journal says what to do next in each step. A game waits for a first key or tap, and a gamepad and touch controls work too.
+Walk with W, A, S, D or the arrow keys, interact with F, step through the three views with V (or choose one with 1, 2 and 3). Tab or P opens the pause menu, whose Journal says what to do next in each step. Vigil also says where you are, and what the night asks there, the first time you step onto each map. A game waits for a first key or tap, and a gamepad and touch controls work too.
 
 ### The night, step by step
 
@@ -52,11 +62,12 @@ Each view has a reason to be used at least once, and the game finishes in any si
 | `maps/quarter.json`, `works.json`, `commons.json`, `crossing.json` | The four maps: the Quarter (24 by 16, two regions), the Works (36 by 18, three), the Commons (36 by 18, three) and the Crossing (30 by 18, two). Ten regions in all, ten hues. |
 | `strings/es.json` | The Spanish table, made by the build from the translation kept beside each English line. |
 | `art/goldilocks-tiles.png` | The tile atlas, drawn by code: seventeen tile kinds (with faces for the walls) and ten figures. `art/PROVENANCE.json` records it. |
-| `build/` | The game's own build: `build.mjs` writes the project, maps and Spanish from `content.mjs`, `maps.mjs`, `canvas.mjs`, `layout.mjs`, `tileset.mjs`, `presentation.mjs` and `text.mjs`; `draw-tiles.mjs` draws the atlas; `music.mjs` holds the music of the Bedside Lane, the Switchyard and the Morning Hill. |
+| `build/` | The game's own build: `build.mjs` writes the project, maps and Spanish from `content.mjs`, `maps.mjs`, `canvas.mjs`, `layout.mjs`, `tileset.mjs`, `presentation.mjs` and `text.mjs`; `draw-tiles.mjs` draws the atlas; `music.mjs` holds the music, a loop of its own for each of the ten regions. |
 | `playthrough.mjs` | The plan the scripted player follows to play the whole game. |
 | `recordings/` | `playthrough.json`, `playthrough-chase.json` and `playthrough-firstperson.json`: a whole game in each view, each replaying to its digest. |
-| `checks.mjs` | What the game promises, checked by `frontier test`: it matches its build and its art, the morning in all three recordings, no battle feature in use, the Spanish and a hint for every step, the gates, the five shortcuts and their undo, the one order of each puzzle, the door, the palette's contrast and the view details above. |
-| `VERSION` | The version, one line. It goes in the index a press writes. |
+| `checks.mjs` | What the game promises, checked by `frontier test`: it matches its build and its art, the morning in all three recordings (with Vigil heard on each map), music of its own for every region, no battle feature in use, the Spanish and a hint for every step, the gates, the five shortcuts and their undo, the one order of each puzzle, the door, the palette's contrast and the view details above. |
+| `VERSION`, `CHANGELOG.md` | The version, one line, which goes in the index a press writes; and what each version changed. |
+| `docs/` | The three pictures above, drawn by `frontier render` at three times their size. |
 | `LICENSE`, `NOTICE`, `CREDITS.md` | Apache License 2.0, its notice and the credits, with the source story. |
 
 ## Commands
@@ -132,7 +143,7 @@ node tools/frontier.mjs build goldilocks
 node tools/frontier.mjs press goldilocks <outDir> --url https://fractiai.github.io/goldilocks-frontier-game/
 ```
 
-Give it a worktree of this repository's pages branch (or an empty folder) that lies outside the studio checkout, commit what it wrote and push that branch. To release a version, change `VERSION`, tag the commit of the game and press again. The studio's own document, docs/EXPORT.md under "A game in its own repository", has the steps; the address above is where the pages branch of this repository would be served once it is published.
+Give it a worktree of this repository's pages branch (or an empty folder) that lies outside the studio checkout, commit what it wrote and push that branch. To release a version, change `VERSION`, tag the commit of the game and press again. The studio's own document, docs/EXPORT.md under "A game in its own repository", has the steps; the address above is where the pages branch of this repository is served once GitHub Pages is on for it. A press is made for one address, so the copy on the studio's site is pressed separately, by the studio's `site --incubated`.
 
 ## Working on it
 

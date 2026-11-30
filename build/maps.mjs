@@ -9,7 +9,7 @@
 import { COMMONS, CROSSING, QUARTER, WORKS } from './layout.mjs';
 import { Canvas, cmp, flag, has, person, say, sign } from './canvas.mjs';
 import { KIND } from './tileset.mjs';
-import { LANE_MUSIC, MORNING_MUSIC, YARD_MUSIC } from './music.mjs';
+import { BRIDGE_MUSIC, CHART_MUSIC, GARDEN_MUSIC, HEARING_MUSIC, LANE_MUSIC, MARKET_MUSIC, MIRROR_MUSIC, MORNING_MUSIC, PATTERN_MUSIC, YARD_MUSIC } from './music.mjs';
 import { T } from './text.mjs';
 
 const VIGIL = T('Vigil', 'Vigil');
@@ -39,7 +39,7 @@ function quarter() {
   const Q = QUARTER;
   const c = new Canvas('quarter', Q.width, Q.height, [
     { name: T('Bedside Lane', 'Calle de la Cabecera'), hue: 40, order: { mode: 'both' }, mist: { hue: 40, strength: 0.1 }, music: LANE_MUSIC, sky: { top: [0.06, 0.08, 0.22], horizon: [0.42, 0.34, 0.5] } },
-    { name: T('Chart House', 'Casa de las Cartas'), hue: 210, order: { mode: 'clockwise' }, mist: { hue: 210, strength: 0.12 }, sky: { top: [0.08, 0.12, 0.3], horizon: [0.46, 0.5, 0.7] } },
+    { name: T('Chart House', 'Casa de las Cartas'), hue: 210, order: { mode: 'clockwise' }, mist: { hue: 210, strength: 0.12 }, music: CHART_MUSIC, sky: { top: [0.08, 0.12, 0.3], horizon: [0.46, 0.5, 0.7] } },
   ]);
   c.rect(0, 0, c.width - 1, c.height - 1, 'lane');
   c.border();
@@ -99,8 +99,8 @@ function quarter() {
 function works() {
   const W = WORKS;
   const c = new Canvas('works', W.width, W.height, [
-    { name: T('Mirror Hall', 'Sala del Espejo'), hue: 285, order: { mode: 'counter' }, mist: { hue: 285, strength: 0.12 }, sky: { top: [0.12, 0.1, 0.3], horizon: [0.5, 0.42, 0.7] } },
-    { name: T('Pattern Yard', 'Patio de los Patrones'), hue: 130, order: { mode: 'both' }, mist: { hue: 130, strength: 0.08 }, sky: { top: [0.08, 0.2, 0.28], horizon: [0.46, 0.66, 0.6] } },
+    { name: T('Mirror Hall', 'Sala del Espejo'), hue: 285, order: { mode: 'counter' }, mist: { hue: 285, strength: 0.12 }, music: MIRROR_MUSIC, sky: { top: [0.12, 0.1, 0.3], horizon: [0.5, 0.42, 0.7] } },
+    { name: T('Pattern Yard', 'Patio de los Patrones'), hue: 130, order: { mode: 'both' }, mist: { hue: 130, strength: 0.08 }, music: PATTERN_MUSIC, sky: { top: [0.08, 0.2, 0.28], horizon: [0.46, 0.66, 0.6] } },
     { name: T('Switchyard', 'Patio de Maniobras'), hue: 215, order: { mode: 'clockwise' }, music: YARD_MUSIC, sky: { top: [0.2, 0.1, 0.2], horizon: [0.78, 0.46, 0.4] } },
   ]);
   c.rect(0, 0, c.width - 1, c.height - 1, 'cobble');
@@ -205,9 +205,9 @@ function works() {
 function commons() {
   const K = COMMONS;
   const c = new Canvas('commons', K.width, K.height, [
-    { name: T('Commons Market', 'Mercado Común'), hue: 55, order: { mode: 'both' }, mist: { hue: 55, strength: 0.1 }, sky: { top: [0.16, 0.14, 0.3], horizon: [0.8, 0.6, 0.5] } },
-    { name: T('Hearing Room', 'Sala de Audiencias'), hue: 230, order: { mode: 'counter' }, mist: { hue: 230, strength: 0.12 }, sky: { top: [0.1, 0.14, 0.32], horizon: [0.5, 0.56, 0.78] } },
-    { name: T('Gauge Garden', 'Jardín de Medidores'), hue: 160, order: { mode: 'clockwise' }, mist: { hue: 160, strength: 0.1 }, sky: { top: [0.08, 0.2, 0.26], horizon: [0.5, 0.74, 0.62] } },
+    { name: T('Commons Market', 'Mercado Común'), hue: 55, order: { mode: 'both' }, mist: { hue: 55, strength: 0.1 }, music: MARKET_MUSIC, sky: { top: [0.16, 0.14, 0.3], horizon: [0.8, 0.6, 0.5] } },
+    { name: T('Hearing Room', 'Sala de Audiencias'), hue: 230, order: { mode: 'counter' }, mist: { hue: 230, strength: 0.12 }, music: HEARING_MUSIC, sky: { top: [0.1, 0.14, 0.32], horizon: [0.5, 0.56, 0.78] } },
+    { name: T('Gauge Garden', 'Jardín de Medidores'), hue: 160, order: { mode: 'clockwise' }, mist: { hue: 160, strength: 0.1 }, music: GARDEN_MUSIC, sky: { top: [0.08, 0.2, 0.26], horizon: [0.5, 0.74, 0.62] } },
   ]);
   c.rect(0, 0, c.width - 1, c.height - 1, 'lane');
   c.region(0, 0, 11, c.height - 1, 0);
@@ -349,7 +349,7 @@ function commons() {
 function crossing() {
   const X = CROSSING;
   const c = new Canvas('crossing', X.width, X.height, [
-    { name: T('Footbridge', 'Pasarela'), hue: 195, order: { mode: 'both' }, mist: { hue: 195, strength: 0.1 }, sky: { top: [0.12, 0.2, 0.42], horizon: [0.62, 0.7, 0.86] } },
+    { name: T('Footbridge', 'Pasarela'), hue: 195, order: { mode: 'both' }, mist: { hue: 195, strength: 0.1 }, music: BRIDGE_MUSIC, sky: { top: [0.12, 0.2, 0.42], horizon: [0.62, 0.7, 0.86] } },
     { name: T('Morning Hill', 'Colina de la Mañana'), hue: 25, order: { mode: 'clockwise' }, mist: { hue: 25, strength: 0.08 }, music: MORNING_MUSIC, sky: { top: [0.38, 0.5, 0.82], horizon: [1, 0.82, 0.56] } },
   ]);
   c.rect(0, 0, c.width - 1, c.height - 1, 'lane');

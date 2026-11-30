@@ -23,6 +23,21 @@ export const ITEMS = [
   { id: 'evidence-slip', name: T('Evidence Slip', 'Hoja de pruebas'), kind: 'key', description: T('A reading of harm that can be shown, with its place and its hour. Not a verdict.', 'Una lectura de un daño que puede demostrarse, con su lugar y su hora. No un veredicto.') },
 ];
 
+/** What Vigil says the first time the walker steps onto each later map: where this is, and what the night asks of it. */
+const ARRIVALS = [
+  ['works', WORKS.arrival, [
+    T('"These are the Works: a hall of mirrors, a yard of patterns and a switchyard, built by three crews who never spoke. Three steps are done here, west to east."', '"Estos son los Talleres: una sala de espejos, un patio de patrones y un patio de maniobras, levantados por tres cuadrillas que nunca se hablaron. Aquí se dan tres pasos, de oeste a este."'),
+    T('"Before I touch anything, you may check how I behave. The hall is for that. Your journal keeps the step we are on."', '"Antes de que yo toque nada, puedes comprobar cómo me comporto. La sala es para eso. Tu diario guarda el paso en el que estamos."'),
+  ]],
+  ['commons', COMMONS.arrival, [
+    T('"The Commons: a market, a hearing room and a garden of gauges. The machinery stands now, so the next three steps are about people: enough for everyone, a fair hearing kept apart from the market, and a check that nothing was broken on the way."', '"El Común: un mercado, una sala de audiencias y un jardín de medidores. La maquinaria ya está en pie, así que los tres pasos siguientes tratan de la gente: suficiente para todos, una audiencia justa aparte del mercado y una comprobación de que nada se rompió por el camino."'),
+  ]],
+  ['crossing', CROSSING.arrival, [
+    T('"The Crossing. A river, one footbridge, and a hill the sun comes up behind. Two steps are left: nobody stays on the old bank, and then the work that does not end."', '"El Cruce. Un río, una sola pasarela y una colina tras la que sale el sol. Quedan dos pasos: que nadie se quede en la orilla vieja, y luego el trabajo que no termina."'),
+    T('"I said it at the start and I say it again: this is a story, and a model of one. Check it as you go."', '"Lo dije al principio y lo repito: esto es un cuento, y un modelo de uno. Compruébalo mientras caminas."'),
+  ]],
+];
+
 export const FLAGS = [
   { id: 'world-charted', kind: 'flag' },
   { id: 'habit', kind: 'counter', initial: 0 },
@@ -45,6 +60,7 @@ export const FLAGS = [
   { id: 'took-central', kind: 'flag' },
   { id: 'shortcuts', kind: 'counter', initial: 0 },
   { id: 'morning', kind: 'flag' },
+  ...ARRIVALS.map(([map]) => ({ id: `arrived-${map}`, kind: 'flag' })),
 ];
 
 const done = id => flag(`task:${id}`);
@@ -124,6 +140,11 @@ export const EVENTS = [
     ],
   },
   ...GATES.map(([gate, map, task, text]) => ({ id: `open-${gate}`, map, trigger: { kind: 'flag', flag: `task:${task}` }, steps: [{ do: 'hide', entity: gate }, say([text])] })),
+  // A warp sets the walker down without a step, so the lines wait on the three tiles a first step from the arrival can reach.
+  ...ARRIVALS.flatMap(([map, [x, y], pages]) => [['east', x + 1, y], ['north', x, y - 1], ['south', x, y + 1]].map(([side, tx, ty]) => ({
+    id: `arrive-${map}-${side}`, map, trigger: { kind: 'enter', x: tx, y: ty }, when: flag(`arrived-${map}`, false),
+    steps: [{ do: 'set', flag: `arrived-${map}` }, say(pages, VIGIL)],
+  }))),
   {
     id: 'yard-heart',
     map: 'works',

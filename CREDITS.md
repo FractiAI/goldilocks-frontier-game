@@ -6,7 +6,7 @@ Goldilocks is a game of one night walked in nine steps. The steps, the five othe
 
 ## The game
 
-- Design, maps, text in English and Spanish, music and tile art: written for this game by an AI model (Claude Sonnet 5.5, Anthropic) for the Frontier Studio project, and drawn and composed by the code in the build folder. Nothing is taken from another game, film, book or franchise.
+- Design, maps, text in English and Spanish, music and tile art: written for this game by AI models (Claude Sonnet 5.5 and, from 0.2.0, Claude Fable 5.2, both Anthropic) for the Frontier Studio project, and drawn and composed by the code in the build folder. Nothing is taken from another game, film, book or franchise.
 - Engine, views and tools: Frontier Studio, the game studio this game is made in, under the Apache License 2.0. Its bundled font is credited on the credits page that comes with every export.
 - The word "Goldilocks" is the owner's own title for the game.
 

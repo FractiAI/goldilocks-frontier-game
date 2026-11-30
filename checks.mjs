@@ -128,7 +128,7 @@ const ends = () => Object.entries(RECORDINGS).flatMap(([file, view]) => {
   const { state } = play(file);
   const problems = endProblems(state, file);
   if (state.view !== view) problems.push(`${file}: was played in ${state.view}, not ${view}`);
-  for (const f of ['world-charted', 'template-set', 'board-ready', 'tokens-given', 'evidence-taken', 'verified', 'pattern-found']) if (getFlag(state, f) !== 1) problems.push(`${file}: the flag ${f} is not set`);
+  for (const f of ['world-charted', 'template-set', 'board-ready', 'tokens-given', 'evidence-taken', 'verified', 'pattern-found', 'arrived-works', 'arrived-commons', 'arrived-crossing']) if (getFlag(state, f) !== 1) problems.push(`${file}: the flag ${f} is not set`);
   const counters = { habit: 3, stack: 5, fed: 3, process: 3, crossed: 3 };
   for (const [id, value] of Object.entries(counters)) if (getFlag(state, id) !== value) problems.push(`${file}: the counter ${id} is ${getFlag(state, id)}, not ${value}`);
   for (const item of ['sheet-a', 'sheet-b', 'sheet-c', 'share-token', 'evidence-slip', 'template-plate', 'keystone']) if ((state.progress.inventory[item] ?? 0) !== 0) problems.push(`${file}: ${item} was not used`);
@@ -211,7 +211,7 @@ const sameList = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 export const checks = [
   { name: 'build: the project, the maps and the translation match a fresh build', run: script('build.mjs') },
   { name: 'art: the tileset matches a fresh drawing', run: script('draw-tiles.mjs') },
-  { name: 'ending: all three recordings play to the morning: nine tasks done, every lamp lit, every map at the metallic stage, every thing used, the clerk at the bench', run: ends },
+  { name: 'ending: all three recordings play to the morning: nine tasks done, Vigil heard on arriving at each map, every lamp lit, every map at the metallic stage, every thing used, the clerk at the bench', run: ends },
   {
     name: 'recordings: one whole game in each view, and they are three different digests',
     run() {
@@ -242,6 +242,21 @@ export const checks = [
       const problems = missingStrings(project, folder.maps, folder.strings).flatMap(m => m.missing.map(e => `${m.language} lacks ${e.key}`));
       for (const t of folder.stored.tasks) if (typeof t.hint !== 'string' || t.hint === '') problems.push(`the task ${t.id} has no hint`);
       if (folder.stored.tasks.length !== 9) problems.push(`the game has ${folder.stored.tasks.length} tasks, not the nine steps`);
+      return problems;
+    },
+  },
+  {
+    name: 'music: each of the ten regions has music of its own, and no two regions play the same',
+    run: () => {
+      const regions = Object.entries(folder.maps).flatMap(([map, m]) => m.regions.map((r, k) => ({ at: `${map} region ${k}`, music: r.music })));
+      const problems = regions.filter(r => !r.music).map(r => `${r.at} has no music of its own`);
+      const seen = new Map();
+      for (const r of regions.filter(r => r.music)) {
+        const key = JSON.stringify(r.music);
+        if (seen.has(key)) problems.push(`${r.at} plays the same music as ${seen.get(key)}`);
+        seen.set(key, r.at);
+      }
+      if (regions.length !== 10) problems.push(`there are ${regions.length} regions, not ten`);
       return problems;
     },
   },
